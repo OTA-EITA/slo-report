@@ -62,7 +62,7 @@ jobs:
     needs: test
     services:
       victoriametrics:
-        image: victoriametrics/victoria-metrics:latest
+        image: victoriametrics/victoria-metrics:v1.157.0@sha256:322a7a92fdcc269280e9c38af94c83bc76827a31b792acbc60e44394e7f29c20
         ports:
           - 8428:8428
     steps:
