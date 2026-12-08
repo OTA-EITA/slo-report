@@ -7,7 +7,7 @@ vm=${VM_URL:-http://localhost:8428}
 bin=${BIN:-./bin/slo-report}
 
 python3 e2e/gen_series.py | curl -sSf --data-binary @- "$vm/api/v1/import/prometheus"
-curl -sSf "$vm/internal/force_flush" >/dev/null
+curl -sSf -X POST "$vm/internal/force_flush" >/dev/null
 # Freshly imported data becomes searchable after a short delay.
 for _ in $(seq 30); do
   n=$(curl -sSf "$vm/api/v1/query" --data-urlencode 'query=count(http_requests_total)' | jq -r '.data.result[0].value[1] // "0"')
